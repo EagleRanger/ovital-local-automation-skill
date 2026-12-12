@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "source-integrity-only",
   "files": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "path": "references/receiver-setup.md",
-      "bytes": 4855,
-      "sha256": "8b49dc5c50aabbfc03170c6ca1aa4359fd474abbde9044091853e8fd0a3277e0"
+      "bytes": 5431,
+      "sha256": "001068ef6ea6c2374d65f6152aaed5006a77f6c7ad51e77cfdc30a0db333529b"
     },
     {
       "path": "requirements.txt",
@@ -75,7 +75,7 @@
     {
       "path": "SKILL.md",
       "bytes": 3388,
-      "sha256": "734944c6f8311f7b122609786f558dddb506bd90a3aef0a04696adf1099e4ea8"
+      "sha256": "dac641de36f21f4486a2cdcd632d2f71a973e8c08edeeca62627a8c5f2684a92"
     },
     {
       "path": "tests/test_offline.py",

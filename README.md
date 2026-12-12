@@ -2,7 +2,7 @@
 
 通过奥维互动地图的官方 Windows 消息接口，在不接管鼠标键盘的情况下处理本地收藏夹与 GIS 几何。附带实际 Python 执行代码，不是只列功能的提示词，也不依赖作者电脑上的私人项目。
 
-当前版本：**v1.0.1**。
+**v1.0.2 接入说明**　安装时将内层 `skill/` 整个目录复制到宿主 Skills 目录，并将复制后的目录命名为 `ovital-local-automation`，确保 SKILL.md 在该目录的第一层。外层同名目录是发布说明目录。先备份并移出旧组件，回滚时恢复备份。虚拟环境在安装完成后建立，后续检查、计算和测试均用同一解释器。 只使用发布页中明确命名的附件。
 
 [下载 Skill ZIP](https://github.com/EagleRanger/ovital-local-automation-skill/releases/latest) · [AI 使用入口](skill/SKILL.md) · [配置与调用](skill/references/receiver-setup.md) · [GIS 自动化分区](https://github.com/EagleRanger/windows-app-automation-skills#gis-自动化)
 
@@ -19,7 +19,7 @@
 
 下载 ZIP，交给有本地文件/命令能力的 AI，先读 `skill/SKILL.md`，安装 `skill/requirements.txt` 所列公开依赖，再按本机奥维版本及权限对接。安装时只核环境与离线样例，不对真实收藏夹进行测试写入。用户自己安装软件并登录。
 
-直接将包内 `skill/` 目录作为独立 Skill 安装；无需把 ArcGIS Skill 嵌进其中。依赖不捆绑，真实 KML、卫星图、收藏夹数据库、账号及作者工程状态不随包迁移。
+将内层目录按上方名称安装；无需把 ArcGIS Skill 嵌进其中。依赖不捆绑，真实 KML、卫星图、收藏夹数据库、账号及作者工程状态不随包迁移。
 
 ## 已排过的坑
 
