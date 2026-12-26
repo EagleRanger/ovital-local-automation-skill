@@ -1,8 +1,12 @@
 # 奥维地图后台自动化 Skill
 
+## v1.0.3 更新
+
+表格和 KML 交换时先核坐标基准、经纬顺序和单位。修订后分别检查变化点与未变点，核对实际落点和父目录。只更新使用方法，保留原有接口和连接权限。
+
 通过奥维互动地图的官方 Windows 消息接口，在不接管鼠标键盘的情况下处理本地收藏夹与 GIS 几何。附带实际 Python 执行代码，不是只列功能的提示词，也不依赖作者电脑上的私人项目。
 
-**v1.0.2 接入说明**　安装时将内层 `skill/` 整个目录复制到宿主 Skills 目录，并将复制后的目录命名为 `ovital-local-automation`，确保 SKILL.md 在该目录的第一层。外层同名目录是发布说明目录。先备份并移出旧组件，回滚时恢复备份。虚拟环境在安装完成后建立，后续检查、计算和测试均用同一解释器。 只使用发布页中明确命名的附件。
+**v1.0.3 接入说明**　安装时将内层 `skill/` 整个目录复制到宿主 Skills 目录，并将复制后的目录命名为 `ovital-local-automation`，确保 SKILL.md 在该目录的第一层。外层同名目录是发布说明目录。先备份并移出旧组件，回滚时恢复备份。虚拟环境在安装完成后建立，后续检查、计算和测试均用同一解释器。 只使用发布页中明确命名的附件。
 
 [下载 Skill ZIP](https://github.com/EagleRanger/ovital-local-automation-skill/releases/latest) · [AI 使用入口](skill/SKILL.md) · [配置与调用](skill/references/receiver-setup.md) · [GIS 自动化分区](https://github.com/EagleRanger/windows-app-automation-skills#gis-自动化)
 

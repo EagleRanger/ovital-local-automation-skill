@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "kind": "source-integrity-only",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "references/geometry-lessons.md",
-      "bytes": 2556,
-      "sha256": "b508e925dd20d84e1c726e592fadb244b539987294452dfd8c542eb8a62f2f5f"
+      "bytes": 3369,
+      "sha256": "680a1510a1ba59569ad4677a431b322012a78b3448a771d2caab8b6425afbed9"
     },
     {
       "path": "references/native-workflow.md",
@@ -75,7 +75,7 @@
     {
       "path": "SKILL.md",
       "bytes": 3388,
-      "sha256": "dac641de36f21f4486a2cdcd632d2f71a973e8c08edeeca62627a8c5f2684a92"
+      "sha256": "73cfd94f379f95e8ab8b93c48ba0ec401c8bfb38931c4139c8643c7e2e496ce4"
     },
     {
       "path": "tests/test_offline.py",
