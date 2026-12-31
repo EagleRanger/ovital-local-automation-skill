@@ -1,5 +1,5 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "kind": "source-integrity-only",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "references/geometry-lessons.md",
-      "bytes": 3369,
-      "sha256": "680a1510a1ba59569ad4677a431b322012a78b3448a771d2caab8b6425afbed9"
+      "bytes": 3794,
+      "sha256": "f6eb8cb64b5519c7781e992b5e67b324e6ed357e083d6b3b90b9d0084fbbd298"
     },
     {
       "path": "references/native-workflow.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "scripts/ovital/geometry.py",
-      "bytes": 10786,
-      "sha256": "b4ecb42c5a4b3157c9515734ae1e468763ce7f883454d72c51843c9ee0809e68"
+      "bytes": 11234,
+      "sha256": "ceafa075c41d1512780a55116bdc79a7cb9c85c5ca7987304e8d4ac763627692"
     },
     {
       "path": "scripts/ovital/imagery.py",
@@ -49,8 +49,8 @@
     },
     {
       "path": "scripts/ovital/kml.py",
-      "bytes": 10372,
-      "sha256": "9a867acc456e992acb64f5f1d8a29db2bbd63683a1a7e844ad95f3cb9d6f109b"
+      "bytes": 10612,
+      "sha256": "a6517176529b44a4d68f1b0db1257b79df1c40f218bb30399a5292100a505def"
     },
     {
       "path": "scripts/ovital/protocol.py",
@@ -75,12 +75,17 @@
     {
       "path": "SKILL.md",
       "bytes": 3388,
-      "sha256": "73cfd94f379f95e8ab8b93c48ba0ec401c8bfb38931c4139c8643c7e2e496ce4"
+      "sha256": "8e14abaaddccc16a5b8a597fb0ce37d1036f9551552f8cd1cd20c9c523b7edd4"
     },
     {
       "path": "tests/test_offline.py",
       "bytes": 30331,
       "sha256": "283eeda30e5e92463b191ee6b7a860ddb5dc166013d77ad72224f76e67e32800"
+    },
+    {
+      "path": "tests/test_source_exchange.py",
+      "bytes": 3493,
+      "sha256": "303258a95503d4bed057c09536502268bd388904e344550da2c1bb5af0ff6a60"
     }
   ]
 }

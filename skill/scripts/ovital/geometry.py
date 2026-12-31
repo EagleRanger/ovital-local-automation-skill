@@ -162,6 +162,15 @@ def measure(geometry, *, crs):
         return g
     area,perimeter=geod.geometry_area_perimeter(oriented(geographic))
     result=dict(geodesic_area_m2=abs(area),geodesic_perimeter_m=perimeter,geodesic_length_m=geod.geometry_length(geographic),source_crs=source.to_string())
+    def polygons(g):
+        if g.geom_type=='Polygon':yield g
+        elif hasattr(g,'geoms'):
+            for part in g.geoms:yield from polygons(part)
+    parts=list(polygons(geographic))
+    holes=sum(geod.geometry_length(r) for p in parts for r in p.interiors)
+    if holes:
+        exterior=sum(geod.geometry_length(p.exterior) for p in parts)
+        result.update(geodesic_hole_perimeter_m=holes,geodesic_polygon_boundary_m=exterior+holes)
     if source.is_projected:
         require_metric(source);result.update(projected_area_m2=geometry.area,projected_length_m=geometry.length)
     return result

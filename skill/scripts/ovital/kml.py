@@ -75,7 +75,7 @@ def read(path, *, max_xml_bytes=32*1024*1024):
         with zipfile.ZipFile(path) as archive:
             candidates=[i for i in archive.infolist() if i.filename.lower().endswith('.kml')]
             main=[i for i in candidates if i.filename.lower()=='doc.kml']
-            if not main and len(candidates)!=1:raise ValueError('ambiguous KMZ document; select/export the intended KML')
+            if len(main)>1 or not main and len(candidates)!=1:raise ValueError('ambiguous KMZ document; select/export the intended KML')
             selected=(main or candidates)[0]
             if selected.file_size>max_xml_bytes:raise ValueError('KML size bound exceeded')
             data=archive.read(selected)
@@ -84,12 +84,16 @@ def read(path, *, max_xml_bytes=32*1024*1024):
         data=path.read_bytes()
     scan=data.replace(b'\0',b'').upper()
     if b'<!DOCTYPE' in scan or b'<!ENTITY' in scan:raise ValueError('DTD/entity declarations are not accepted')
-    root=ET.fromstring(data);features=[]
+    root=ET.fromstring(data);features=[];folder_paths=set()
     styles=_style_registry(root.findall('.//k:Style',N)+root.findall('.//k:StyleMap',N))
     def visit(element,folders):
         typ=element.tag.split('}')[-1]
         if typ in ('NetworkLink','GroundOverlay','PhotoOverlay','ScreenOverlay'):raise ValueError('linked/overlay content is not local vector geometry; export it separately, no remote fetch is performed')
-        if typ=='Folder':folders=folders+[element.findtext('k:name','',N)]
+        if typ=='Folder':
+            folders=folders+[element.findtext('k:name','',N)]
+            key=tuple(folders)
+            if key in folder_paths:raise ValueError('ambiguous duplicate KML folder path; distinguish folders before exchange')
+            folder_paths.add(key)
         if typ=='Placemark':
             if any(e.tag.split('}')[-1] in ('Model','Track','MultiTrack') for e in element):raise ValueError('unsupported Placemark geometry; refusing partial import')
             geometries=[_geometry(e) for e in element if e.tag.split('}')[-1] in ('Point','LineString','LinearRing','Polygon','MultiGeometry')]
